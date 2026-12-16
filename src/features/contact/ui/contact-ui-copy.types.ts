@@ -30,5 +30,6 @@ export interface ContactUiCopy {
   readonly submitToastMessages: {
     readonly success: { readonly title: string; readonly description: string }
     readonly error: { readonly title: string; readonly description: string }
+    readonly closeLabel: string
   }
 }

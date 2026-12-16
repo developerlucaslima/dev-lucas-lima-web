@@ -1,59 +1,45 @@
 <!--
-Título: [<ID>] tipo(escopo): resumo curto
-Exemplo: [A01] fix(deps): corrigir vulnerabilidades de Next e React
-Use o ID real da tarefa quando existente e português do Brasil. Base de tarefa: developer; promoção: developer → main.
-Preserve títulos e ordem das seções; substitua exemplos por fatos do diff.
-Marque somente verificações executadas. Registre não aplicáveis em Observações.
-Os checks são locais; este template não cria nem pressupõe uma esteira de CI.
+Title: [<task ID>] <type>(<scope>): <short summary>, for example [PF-E00-T01] feat(ui): adopt the Kaizen visual language
+Follow the playbook pull request standard: https://github.com/fradelli/playbook/blob/main/standards/general/pull-requests.md
+Task pull requests target developer; a promotion goes from developer to main.
+Check only validations that ran and passed. Record skipped checks and the reason under Notes.
 -->
 
-## Resumo
+## Summary
 
-Descreva o que esta PR entrega e seu limite.
+## Problem
 
-## Problema
+## Root cause
 
-Explique a necessidade ou lacuna atendida.
+## Changes
 
-## Causa raiz
+-
 
-Explique por que o repositório precisava desta mudança.
+## Files added or updated
 
-## Alterações
+-
 
-- substitua pelos itens reais
+## Impact
 
-## Arquivos adicionados ou atualizados
+### Fixed
 
-- `substitua/pelo/caminho-real`
+-
 
-## Impacto
+### Not changed
 
-### Corrigido
+-
 
-- substitua pelo resultado real
+## Validation
 
-### Não alterado
+- [ ] `npm ci` from the lockfile
+- [ ] `npm run ci` (format, lint, types, structure, tests, build)
+- [ ] `npm audit`
+- [ ] Manual check in the browser (describe the scenario)
+- [ ] `git diff --check` and no secrets in the changed files
 
-- substitua pelo que permaneceu fora do escopo
+## Notes
 
-## Validação
-
-- [ ] instalação reproduzível pelo lockfile
-- [ ] formato dos arquivos alterados
-- [ ] lint
-- [ ] tipos
-- [ ] testes automatizados
-- [ ] build de produção
-- [ ] auditoria de dependências
-- [ ] revisão semântica e de responsabilidades conforme o plano/arquitetura vigente
-- [ ] smoke ou validação manual (descrever o cenário)
-- [ ] `git diff --check` e verificação de ausência de segredos
-
-## Observações
-
-- Tarefa principal: `substitua-pelo-ID`
-- Tarefas relacionadas: nenhuma
-- Limitações ou checks não aplicáveis: descreva, incluindo o que não foi executado
-- Validações locais e resultados da CI, quando existentes, devem ser distinguidos.
-- Limpeza da branch após merge: informar se será feita; não presumir configuração automática.
+- Main task:
+- Related tasks:
+- Skipped checks and limitations:
+- Branch cleanup after merge:

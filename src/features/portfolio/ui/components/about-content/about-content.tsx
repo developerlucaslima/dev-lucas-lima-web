@@ -1,7 +1,8 @@
 import { CardContent, CardFooter } from '@fradelli/ui/card'
-import { Code2 } from 'lucide-react'
+import { CodeXml } from '@fradelli/ui/lucide-icons'
 import Image from 'next/image'
 
+import { BrandIcon } from '@/components/shared/brand-icon/brand-icon'
 import { AnimatedCard } from '@/components/shared/animated-card/animated-card'
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
 
@@ -41,7 +42,11 @@ export function AboutContent({ content, heroContent }: AboutContentProps) {
               <div className={aboutContentStyles.aboutCardPosition}>
                 <AnimatedCard className={aboutContentStyles.aboutCard}>
                   <h3 className={aboutContentStyles.cardTitle}>
-                    <Code2 className={aboutContentStyles.codeIcon} size={20} />
+                    <CodeXml
+                      aria-hidden="true"
+                      className={aboutContentStyles.codeIcon}
+                      size={20}
+                    />
                     <span className={aboutContentStyles.cardName}>
                       {content.aboutCard.title}
                     </span>
@@ -55,8 +60,6 @@ export function AboutContent({ content, heroContent }: AboutContentProps) {
                   </CardContent>
                   <CardFooter className={aboutContentStyles.cardFooter}>
                     {content.aboutCard.links.map((link) => {
-                      const Icon = socialIcons[link.iconKey]
-
                       return (
                         <a
                           key={link.href}
@@ -66,7 +69,7 @@ export function AboutContent({ content, heroContent }: AboutContentProps) {
                           aria-label={link.accessibleName}
                           className={aboutContentStyles.links}
                         >
-                          <Icon size={20} />
+                          <BrandIcon name={socialIcons[link.iconKey]} size={20} />
                         </a>
                       )
                     })}

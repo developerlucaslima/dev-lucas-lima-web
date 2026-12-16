@@ -1,0 +1,62 @@
+{
+  "repository": "developerlucaslima/dev-lucas-lima-web",
+  "project": "portfolio",
+  "prefix": "PF",
+  "kind": "app",
+  "baseBranch": "developer",
+  "install": "npm ci",
+  "gates": [
+    {
+      "name": "application-ci",
+      "command": "npm run ci",
+      "classes": ["feature", "fix", "refactor"],
+      "requires": ["Clean npm ci from the lockfile"]
+    },
+    {
+      "name": "script-tests",
+      "command": "npm test",
+      "classes": ["tooling"],
+      "requires": ["Clean npm ci from the lockfile"]
+    },
+    {
+      "name": "format",
+      "command": "npm run format:check",
+      "classes": ["tooling"],
+      "requires": ["Clean npm ci from the lockfile"]
+    },
+    {
+      "name": "whitespace",
+      "command": "git diff --check",
+      "classes": ["feature", "fix", "refactor", "tooling", "documentation"]
+    }
+  ],
+  "changeTypes": [
+    {
+      "name": "application",
+      "paths": ["src/**", "scripts/**"],
+      "rules": [{ "path": "CLAUDE.md", "sections": ["Code organization", "Visual contract"] }]
+    },
+    {
+      "name": "design-system",
+      "paths": ["src/app/globals.css", "src/app/portfolio-theme.css", "package.json", "package-lock.json"],
+      "rules": [{ "path": "docs/DESIGN-SYSTEM-PORTFOLIO.md", "sections": ["Current integration", "Local exceptions"] }]
+    }
+  ],
+  "changelog": {
+    "kind": "file",
+    "path": "CHANGELOG.md",
+    "classes": ["feature", "fix", "refactor", "tooling", "documentation"]
+  },
+  "humanReview": [
+    {
+      "paths": [".github/workflows/deployment.yml"],
+      "reason": "Deploys production from main."
+    },
+    {
+      "paths": [".claude/agents/**", ".codex/agents/**"],
+      "reason": "Verify discovery and dispatch in fresh host sessions when changing native agent routing."
+    }
+  ],
+  "generated": [],
+  "neverRead": [".env", ".env.*", ".vercel/**", ".claude/settings.local.json"]
+}

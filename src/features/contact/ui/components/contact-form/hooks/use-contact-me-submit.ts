@@ -1,7 +1,7 @@
+import { toast } from '@fradelli/ui/toast'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'sonner'
 
 import { contactMe } from '@/app/actions/contact-me'
 import {
@@ -55,12 +55,16 @@ export function useContactMeSubmit({
     }
 
     if (result.status !== 'success') {
-      toast.error(submitToastMessages.error.title, {
+      toast.add({
+        type: 'error',
+        title: submitToastMessages.error.title,
         description: submitToastMessages.error.description,
       })
       return
     }
-    toast.success(submitToastMessages.success.title, {
+    toast.add({
+      type: 'success',
+      title: submitToastMessages.success.title,
       description: submitToastMessages.success.description,
     })
     reset()
