@@ -9,8 +9,8 @@ import {
 } from '@fradelli/ui/card'
 import { Field, FieldError, FieldLabel } from '@fradelli/ui/field'
 import { Input } from '@fradelli/ui/input'
-import { PendingButton } from '@fradelli/ui/pending-button'
 import { Send } from '@fradelli/ui/lucide-icons'
+import { PendingButton } from '@fradelli/ui/pending-button'
 import { Textarea } from '@fradelli/ui/textarea'
 
 import { contactFormStyles } from './contact-form.styles'

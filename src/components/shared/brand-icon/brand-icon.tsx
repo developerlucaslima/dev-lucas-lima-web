@@ -4,11 +4,17 @@ import type { BrandIconProps, BrandIconShape } from './brand-icon.types'
 function renderShape(shape: BrandIconShape, index: number) {
   if (shape.kind === 'path') return <path key={index} d={shape.d} />
   if (shape.kind === 'rect') {
-    const { kind: _kind, ...rect } = shape
-    return <rect key={index} {...rect} />
+    return (
+      <rect
+        key={index}
+        x={shape.x}
+        y={shape.y}
+        width={shape.width}
+        height={shape.height}
+      />
+    )
   }
-  const { kind: _kind, ...circle } = shape
-  return <circle key={index} {...circle} />
+  return <circle key={index} cx={shape.cx} cy={shape.cy} r={shape.r} />
 }
 
 /** Brand logo that Lucide does not ship, drawn from local path data. */

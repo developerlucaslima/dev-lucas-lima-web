@@ -1,7 +1,7 @@
+import { toast } from '@fradelli/ui/toast'
 import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useTransition } from 'react'
-import { toast } from 'sonner'
 
 import { setLocale } from '@/app/actions/set-locale'
 
@@ -21,7 +21,7 @@ export function useLocaleSwitcher() {
         await setLocale(locale)
         router.refresh()
       } catch {
-        toast.error(translate('switchFailed'))
+        toast.add({ type: 'error', title: translate('switchFailed') })
       }
     })
   }

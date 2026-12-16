@@ -1,3 +1,10 @@
+/* Headings use Figtree through the package heading font, as in Kaizen. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
 /* Keep anchored headings below the fixed language selector. */
 section[id] {
   scroll-margin-top: calc(var(--fd-space-12) + var(--fd-space-8));

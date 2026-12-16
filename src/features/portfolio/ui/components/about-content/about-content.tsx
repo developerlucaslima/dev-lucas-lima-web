@@ -2,8 +2,8 @@ import { CardContent, CardFooter } from '@fradelli/ui/card'
 import { CodeXml } from '@fradelli/ui/lucide-icons'
 import Image from 'next/image'
 
-import { BrandIcon } from '@/components/shared/brand-icon/brand-icon'
 import { AnimatedCard } from '@/components/shared/animated-card/animated-card'
+import { BrandIcon } from '@/components/shared/brand-icon/brand-icon'
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
 
 import { socialIcons } from './about-content.constants'
@@ -69,7 +69,10 @@ export function AboutContent({ content, heroContent }: AboutContentProps) {
                           aria-label={link.accessibleName}
                           className={aboutContentStyles.links}
                         >
-                          <BrandIcon name={socialIcons[link.iconKey]} size={20} />
+                          <BrandIcon
+                            name={socialIcons[link.iconKey]}
+                            size={20}
+                          />
                         </a>
                       )
                     })}

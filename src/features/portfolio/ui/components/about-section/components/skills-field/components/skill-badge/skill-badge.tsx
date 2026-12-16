@@ -1,8 +1,4 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@fradelli/ui/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fradelli/ui/tooltip'
 import { useTranslations } from 'next-intl'
 
 import { BrandIcon } from '@/components/shared/brand-icon/brand-icon'
