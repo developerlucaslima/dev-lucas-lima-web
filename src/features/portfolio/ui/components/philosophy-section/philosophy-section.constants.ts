@@ -1,4 +1,9 @@
-import { Clock, Clover, HandHelping, SmilePlus } from 'lucide-react'
+import {
+  Clock,
+  Clover,
+  HandHelping,
+  SmilePlus,
+} from '@fradelli/ui/lucide-icons'
 
 import type { PhilosophyIconKey } from '@/features/portfolio/content/portfolio-content.types'
 

@@ -1,6 +1,6 @@
+import { Toaster } from '@fradelli/ui/toast'
 import { getLocale } from 'next-intl/server'
 
-import { ToastProvider } from '@/components/shared/toast-provider/toast-provider'
 import { ContactSection } from '@/features/contact/ui/components/contact-section/contact-section'
 import { getLocaleContactCopy } from '@/features/contact/ui/get-locale-contact-copy'
 import { getPortfolioContent } from '@/features/portfolio/content/get-portfolio-content'
@@ -24,7 +24,10 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen max-w-screen overflow-hidden">
-      <ToastProvider position="top-left" duration={7000} />
+      <Toaster
+        closeLabel={contactCopy.submitToastMessages.closeLabel}
+        timeout={7000}
+      />
       <LocaleSwitcher />
       <SpaceBackground />
       <HeroSection content={content.hero} />

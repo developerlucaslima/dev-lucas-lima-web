@@ -1,3 +1,0 @@
-import type { ToasterProps } from 'sonner'
-
-export type ToastProviderProps = ToasterProps

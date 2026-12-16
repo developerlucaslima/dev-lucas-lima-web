@@ -283,7 +283,8 @@
       "error": {
         "title": "Falha de comunicação",
         "description": "Os satélites de comunicação estão com interferência. Tente novamente mais tarde."
-      }
+      },
+      "closeLabel": "Fechar notificação"
     },
     "introduction": "Vamos conversar sobre produtos, problemas e oportunidades. Use o formulário para me contar o que você tem em mente."
   }

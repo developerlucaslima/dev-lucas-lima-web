@@ -1,8 +1,8 @@
 'use client'
 
+import { TooltipProvider } from '@fradelli/ui/tooltip'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { TooltipProvider } from '@/components/shared/tooltip-provider/tooltip-provider'
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
 import { useWindowResize } from '@/hooks/use-window-resize'
 

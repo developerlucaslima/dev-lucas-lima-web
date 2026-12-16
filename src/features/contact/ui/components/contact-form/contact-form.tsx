@@ -9,10 +9,9 @@ import {
 } from '@fradelli/ui/card'
 import { Field, FieldError, FieldLabel } from '@fradelli/ui/field'
 import { Input } from '@fradelli/ui/input'
+import { Send } from '@fradelli/ui/lucide-icons'
 import { PendingButton } from '@fradelli/ui/pending-button'
-import { Send } from 'lucide-react'
-
-import { Textarea } from '@/components/shared/textarea/textarea'
+import { Textarea } from '@fradelli/ui/textarea'
 
 import { contactFormStyles } from './contact-form.styles'
 import type { ContactFormProps } from './contact-form.types'

@@ -283,7 +283,8 @@
       "error": {
         "title": "Communication Failure",
         "description": "Communication satellites are experiencing interference! Please try again later."
-      }
+      },
+      "closeLabel": "Dismiss notification"
     },
     "introduction": "Let’s talk about products, problems, and opportunities. Use the form to share what you have in mind."
   }

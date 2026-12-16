@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local operational diary
 /docs/worklog/
+
+# local task delivery evidence
+/.delivery/
