@@ -13,6 +13,7 @@ import type {
 } from '@/features/contact/contracts/contact-result.types'
 
 import { createContactService } from './create-contact-service'
+import { isContactRequestAllowed } from './is-contact-request-allowed'
 
 function toFieldErrors(error: ZodError): ContactFieldErrors {
   const fieldErrors: ContactFieldErrors = {}
@@ -43,6 +44,8 @@ export async function submitContactMessage(
       fieldErrors: toFieldErrors(validation.error),
     }
   }
+
+  if (!(await isContactRequestAllowed())) return { status: 'rate_limited' }
 
   try {
     const sendContactMessage = createContactService()
