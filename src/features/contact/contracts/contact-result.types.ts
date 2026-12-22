@@ -1,6 +1,10 @@
+import type { ContactValidationCode } from './contact-message.schema'
+
 export type ContactMessageField = 'name' | 'email' | 'message'
 
-export type ContactFieldErrors = Partial<Record<ContactMessageField, string>>
+export type ContactFieldErrors = Partial<
+  Record<ContactMessageField, ContactValidationCode>
+>
 
 export type ContactMessageResult =
   | { status: 'success' }

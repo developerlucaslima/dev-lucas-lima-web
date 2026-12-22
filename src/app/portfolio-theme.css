@@ -1,3 +1,10 @@
+/* Headings use Figtree through the package heading font, as in Kaizen. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
 /* Keep anchored headings below the fixed language selector. */
 section[id] {
   scroll-margin-top: calc(var(--fd-space-12) + var(--fd-space-8));
@@ -9,4 +16,26 @@ section[id] {
   font-weight: var(--fd-font-weight-display);
   letter-spacing: -0.05em;
   text-wrap: balance;
+}
+
+/* First focus stop: hidden until the keyboard reaches it. */
+.skip-link {
+  position: fixed;
+  top: var(--fd-space-4);
+  left: var(--fd-space-4);
+  z-index: 60;
+  padding: var(--fd-space-2) var(--fd-space-4);
+  border: 1px solid var(--fd-color-border);
+  border-radius: var(--fd-radius-md);
+  background: var(--fd-color-surface-elevated);
+  color: var(--fd-color-foreground);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+#content:focus {
+  outline: none;
 }

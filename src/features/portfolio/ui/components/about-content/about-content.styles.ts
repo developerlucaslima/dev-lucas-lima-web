@@ -1,8 +1,5 @@
 export const aboutContentStyles = {
   root: 'mx-auto py-12',
-  headingReveal: 'mb-16 text-center',
-  heading: 'fd-text-section mb-4',
-  headingRule: 'bg-primary mx-auto h-0.5 w-12 rounded-full',
   contentContainer: 'container mx-auto max-w-5xl',
   contentRow: 'flex flex-wrap-reverse items-center justify-center gap-8 px-4',
   biography: 'flex w-full min-w-0 flex-col justify-center md:flex-1',
@@ -13,12 +10,10 @@ export const aboutContentStyles = {
   profileImage: 'relative h-full',
   aboutCardPosition: 'absolute top-52 right-0 sm:top-64',
   aboutCard: 'w-64 max-w-sm sm:w-72',
-  cardTitle: 'fd-text-card flex items-center gap-2',
+  cardTitle: 'text-base flex items-center gap-2',
   cardName: 'uppercase',
   cardContent: 'text-sm text-muted-foreground',
-  cardFooter: 'mt-auto justify-end gap-4 text-sm text-muted-foreground',
+  cardFooter: 'mt-auto justify-end gap-2 text-sm text-muted-foreground',
   codeIcon: 'text-foreground mr-2',
-  links:
-    'rounded-md p-2 text-muted-foreground transition-colors hover:bg-surface-interactive hover:text-primary',
   subtitle: 'overflow-hidden',
 } as const

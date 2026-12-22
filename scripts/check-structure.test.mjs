@@ -71,6 +71,22 @@ test('rejects lib imports of features through aliases', async () => {
   })
 })
 
+test('rejects imports of the app folder from features', async () => {
+  await withFixture(async ({ files, root }) => {
+    const action = path.join(root, 'src', 'app', 'actions', 'submit.ts')
+    const page = path.join(root, 'src', 'app', 'page.tsx')
+    await mkdir(path.dirname(action), { recursive: true })
+    await writeFile(action, '')
+    await writeFile(files[0], "import { submit } from '@/app/actions/submit'\n")
+    await writeFile(page, "import { submit } from './actions/submit'\n")
+
+    const violations = await findBoundaryViolations([...files, page], root)
+
+    assert.equal(violations.length, 1)
+    assert.match(violations[0], /imports from the app folder/)
+  })
+})
+
 test('allows UI imports of contracts and server actions', async () => {
   await withFixture(async ({ files, root }) => {
     await mkdir(path.join(root, 'src', 'features', 'contact', 'contracts'), {

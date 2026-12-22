@@ -151,6 +151,7 @@ export interface ProfessionalSummaryContent {
 export interface PortfolioContent {
   readonly navigation: {
     readonly label: string
+    readonly skipLabel: string
     readonly links: readonly { readonly id: string; readonly label: string }[]
   }
   readonly hero: HeroContent

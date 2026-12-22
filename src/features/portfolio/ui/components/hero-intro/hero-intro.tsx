@@ -8,18 +8,23 @@ import { useTypewriter } from './hooks/use-typewriter'
 
 export function HeroIntro({ subtitles, scrollDown }: HeroIntroProps) {
   const { textRef } = useTypewriter<HTMLSpanElement>({ texts: subtitles })
-  const subtitleRef = useFadeIn<HTMLHeadingElement>()
+  const subtitleRef = useFadeIn<HTMLParagraphElement>()
   const scrollMessageRef = useScrollFadeOut<HTMLParagraphElement>()
 
   return (
     <>
       <div className={heroIntroStyles.subtitleContainer}>
-        <h2 ref={subtitleRef} className={heroIntroStyles.subtitle}>
+        <p className="sr-only">{subtitles.join(', ')}</p>
+        <p
+          ref={subtitleRef}
+          aria-hidden="true"
+          className={heroIntroStyles.subtitle}
+        >
           <span>&lt;</span>
           <span ref={textRef}>{subtitles[0]}</span>
           <span className={heroIntroStyles.caret}>|</span>
           <span>/&gt;</span>
-        </h2>
+        </p>
       </div>
 
       <p ref={scrollMessageRef} className={heroIntroStyles.scrollMessage}>

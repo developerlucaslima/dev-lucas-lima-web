@@ -12,6 +12,8 @@ export function MoonAndRocket({
       {/* First SVG: the Moon */}
       <svg
         id="moon"
+        role="img"
+        aria-label={moonTitle}
         ref={moonRef}
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 1383.37 1362.86"
@@ -24,7 +26,6 @@ export function MoonAndRocket({
                 .cls-3{fill:#909cc2;}`}
           </style>
         </defs>
-        <title>{moonTitle}</title>
         <path
           className="cls-1"
           d="M35.77,549c-84.71,354.68,134.16,710.9,488.83,795.62a657.64,657.64,0,0,0,443.74-49.19q15.18-7.41,29.92-15.62,21.27-11.77,41.63-25.16a649.75,649.75,0,0,0,53.87-39.25q22.41-18.11,43.25-38.25,2.67-2.55,5.26-5.11A657.43,657.43,0,0,0,1320.2,855.83c84.72-354.71-134.12-710.89-488.82-795.61C632.77,12.78,433.73,60.51,282.11,174A657.55,657.55,0,0,0,35.77,549Z"

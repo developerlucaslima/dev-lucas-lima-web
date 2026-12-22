@@ -1,9 +1,12 @@
-import { CardContent, CardFooter } from '@fradelli/ui/card'
-import { Code2 } from 'lucide-react'
+import { Button } from '@fradelli/ui/button'
+import { CardContent, CardFooter, CardTitle } from '@fradelli/ui/card'
+import { CodeXml } from '@fradelli/ui/lucide-icons'
 import Image from 'next/image'
 
 import { AnimatedCard } from '@/components/shared/animated-card/animated-card'
+import { BrandIcon } from '@/components/shared/brand-icon/brand-icon'
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
+import { SectionHeader } from '@/components/shared/section-header/section-header'
 
 import { socialIcons } from './about-content.constants'
 import { aboutContentStyles } from './about-content.styles'
@@ -12,20 +15,17 @@ import type { AboutContentProps } from './about-content.types'
 export function AboutContent({ content, heroContent }: AboutContentProps) {
   return (
     <div className={aboutContentStyles.root}>
-      <ScrollReveal className={aboutContentStyles.headingReveal}>
-        <h2 className={aboutContentStyles.heading}>{content.sectionTitle}</h2>
-        <div className={aboutContentStyles.headingRule} />
-      </ScrollReveal>
+      <SectionHeader id="about-heading" title={content.sectionTitle} />
       <div className={aboutContentStyles.contentContainer}>
         <div className={aboutContentStyles.contentRow}>
           <ScrollReveal className={aboutContentStyles.biography} fromX={-50}>
-            <article>
+            <div>
               {content.paragraphs.map((paragraph) => (
                 <p key={paragraph} className={aboutContentStyles.paragraph}>
                   {paragraph}
                 </p>
               ))}
-            </article>
+            </div>
           </ScrollReveal>
 
           <ScrollReveal className={aboutContentStyles.profile} fromX={50}>
@@ -40,12 +40,18 @@ export function AboutContent({ content, heroContent }: AboutContentProps) {
               </div>
               <div className={aboutContentStyles.aboutCardPosition}>
                 <AnimatedCard className={aboutContentStyles.aboutCard}>
-                  <h3 className={aboutContentStyles.cardTitle}>
-                    <Code2 className={aboutContentStyles.codeIcon} size={20} />
-                    <span className={aboutContentStyles.cardName}>
-                      {content.aboutCard.title}
-                    </span>
-                  </h3>
+                  <CardTitle asChild className={aboutContentStyles.cardTitle}>
+                    <h3>
+                      <CodeXml
+                        aria-hidden="true"
+                        className={aboutContentStyles.codeIcon}
+                        size={20}
+                      />
+                      <span className={aboutContentStyles.cardName}>
+                        {content.aboutCard.title}
+                      </span>
+                    </h3>
+                  </CardTitle>
                   <CardContent className={aboutContentStyles.cardContent}>
                     {heroContent.subtitles.map((subtitle) => (
                       <p key={subtitle} className={aboutContentStyles.subtitle}>
@@ -55,19 +61,25 @@ export function AboutContent({ content, heroContent }: AboutContentProps) {
                   </CardContent>
                   <CardFooter className={aboutContentStyles.cardFooter}>
                     {content.aboutCard.links.map((link) => {
-                      const Icon = socialIcons[link.iconKey]
-
                       return (
-                        <a
+                        <Button
                           key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={link.accessibleName}
-                          className={aboutContentStyles.links}
+                          asChild
+                          variant="ghost"
+                          size="icon-lg"
                         >
-                          <Icon size={20} />
-                        </a>
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={link.accessibleName}
+                          >
+                            <BrandIcon
+                              name={socialIcons[link.iconKey]}
+                              size={20}
+                            />
+                          </a>
+                        </Button>
                       )
                     })}
                   </CardFooter>

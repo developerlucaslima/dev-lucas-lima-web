@@ -2,13 +2,17 @@
 
 import type { ZodError } from 'zod'
 
-import { createContactService } from '@/features/contact/actions/create-contact-service'
 import { ContactMessageDeliveryError } from '@/features/contact/application/contact-message-sender.port'
-import { contactMessageSchema } from '@/features/contact/contracts/contact-message.schema'
+import {
+  contactMessageSchema,
+  isContactValidationCode,
+} from '@/features/contact/contracts/contact-message.schema'
 import type {
   ContactFieldErrors,
   ContactMessageResult,
 } from '@/features/contact/contracts/contact-result.types'
+
+import { createContactService } from './create-contact-service'
 
 function toFieldErrors(error: ZodError): ContactFieldErrors {
   const fieldErrors: ContactFieldErrors = {}
@@ -18,7 +22,8 @@ function toFieldErrors(error: ZodError): ContactFieldErrors {
 
     if (
       (field === 'name' || field === 'email' || field === 'message') &&
-      fieldErrors[field] === undefined
+      fieldErrors[field] === undefined &&
+      isContactValidationCode(issue.message)
     ) {
       fieldErrors[field] = issue.message
     }
@@ -27,7 +32,9 @@ function toFieldErrors(error: ZodError): ContactFieldErrors {
   return fieldErrors
 }
 
-export async function contactMe(input: unknown): Promise<ContactMessageResult> {
+export async function submitContactMessage(
+  input: unknown,
+): Promise<ContactMessageResult> {
   const validation = contactMessageSchema.safeParse(input)
 
   if (!validation.success) {

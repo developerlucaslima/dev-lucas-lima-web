@@ -1,4 +1,5 @@
 import type { ContactMessageValidationMessages } from '@/features/contact/contracts/contact-message.schema'
+import type { ContactMessageField } from '@/features/contact/contracts/contact-result.types'
 
 export interface ContactUiCopy {
   readonly title: string
@@ -10,17 +11,12 @@ export interface ContactUiCopy {
   readonly form: {
     readonly formTitle: string
     readonly formSubtitle: string
-    readonly inputs: readonly {
-      readonly name: string
-      readonly placeholder: string
-      readonly type: string
-      readonly register: 'email' | 'name'
-    }[]
-    readonly textArea: {
-      readonly name: string
-      readonly placeholder: string
-      readonly register: 'message'
-    }
+    readonly fields: Readonly<
+      Record<
+        ContactMessageField,
+        { readonly label: string; readonly placeholder: string }
+      >
+    >
     readonly buttonTexts: {
       readonly isSubmitting: string
       readonly isNotSubmitting: string
@@ -30,5 +26,6 @@ export interface ContactUiCopy {
   readonly submitToastMessages: {
     readonly success: { readonly title: string; readonly description: string }
     readonly error: { readonly title: string; readonly description: string }
+    readonly closeLabel: string
   }
 }

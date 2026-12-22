@@ -7,6 +7,7 @@ export async function sendContactMessage(
   sender: ContactMessageSender,
 ): Promise<void> {
   await sender.send({
+    replyTo: email,
     subject: `${name.toUpperCase()} - CONTACT REQUEST`,
     text: `${name.toUpperCase()} - CONTACT REQUEST
 

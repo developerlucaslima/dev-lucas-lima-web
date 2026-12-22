@@ -1,17 +1,12 @@
 import './globals.css'
 
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 
 import { ThemeProvider } from '@/components/shared/theme-provider/theme-provider'
 import { I18nClientProvider } from '@/i18n/i18n-client-provider/i18n-client-provider'
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-})
+import { fontVariables } from './fonts'
 
 export async function generateMetadata(): Promise<Metadata> {
   const translate = await getTranslations('Metadata')
@@ -33,7 +28,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${inter.variable} dark`}
+      className={`${fontVariables} dark`}
       suppressHydrationWarning
     >
       <body className="bg-background text-foreground font-sans antialiased">

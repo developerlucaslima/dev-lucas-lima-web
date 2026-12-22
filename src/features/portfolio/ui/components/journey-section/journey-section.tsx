@@ -1,4 +1,5 @@
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
+import { SectionHeader } from '@/components/shared/section-header/section-header'
 
 import { ExperienceCard } from './components/experience-card/experience-card'
 import { journeySectionStyles } from './journey-section.styles'
@@ -11,12 +12,7 @@ export function JourneySection({ content }: JourneySectionProps) {
       aria-labelledby="journey-heading"
       className={journeySectionStyles.section}
     >
-      <ScrollReveal className={journeySectionStyles.headingReveal}>
-        <h2 id="journey-heading" className={journeySectionStyles.heading}>
-          {content.sectionTitle}
-        </h2>
-        <div className={journeySectionStyles.headingRule} />
-      </ScrollReveal>
+      <SectionHeader id="journey-heading" title={content.sectionTitle} />
       <ol className={journeySectionStyles.timeline}>
         {content.cards.map((card, index) => (
           <li

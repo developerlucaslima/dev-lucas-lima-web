@@ -9,15 +9,12 @@
     "portuguese": "Português",
     "switchFailed": "Não foi possível mudar o idioma. Tente novamente."
   },
-  "SkillBadge": {
-    "toggleLayout": "Alternar organização das habilidades ({skill})",
-    "motionDisabled": "Animação desativada pela preferência do sistema",
-    "disableGravity": "Desativar gravidade",
-    "enableGravity": "Ativar gravidade"
-  },
   "Portfolio": {
     "hero": {
-      "subtitles": ["Desenvolvedor Full Stack", "Product Engineer"],
+      "subtitles": [
+        "Desenvolvedor Full Stack",
+        "Product Engineer"
+      ],
       "scrollDown": "role para baixo"
     },
     "about": {
@@ -192,7 +189,9 @@
         "product": {
           "title": "Produto e design",
           "description": "Definição de MVP, regras de negócio, UX/UI e acessibilidade. Experiência em operações e design aplicada às decisões de produto.",
-          "additionalSkills": ["Ilustração digital"]
+          "additionalSkills": [
+            "Ilustração digital"
+          ]
         }
       },
       "education": {
@@ -215,7 +214,10 @@
       },
       "languages": {
         "title": "Idiomas",
-        "items": ["Português — nativo", "Inglês — B1 (autoavaliação)"],
+        "items": [
+          "Português — nativo",
+          "Inglês — B1 (autoavaliação)"
+        ],
         "certificate": {
           "scope": "Avaliação de leitura e compreensão oral.",
           "issued": "Emitido em",
@@ -225,6 +227,7 @@
     },
     "navigation": {
       "label": "Seções do portfólio",
+      "skipLabel": "Pular para o conteúdo",
       "links": {
         "about": "Sobre",
         "products": "Projetos",
@@ -243,24 +246,19 @@
     "form": {
       "formTitle": "Envie sua mensagem",
       "formSubtitle": "Prepare-se para decolar!",
-      "inputs": [
-        {
-          "name": "Nome do astronauta",
-          "placeholder": "Seu nome de astronauta",
-          "type": "text",
-          "register": "name"
+      "fields": {
+        "name": {
+          "label": "Nome do astronauta",
+          "placeholder": "Seu nome de astronauta"
         },
-        {
-          "name": "E-mail espacial",
-          "placeholder": "astronauta@exemplo.space",
-          "type": "email",
-          "register": "email"
+        "email": {
+          "label": "E-mail espacial",
+          "placeholder": "astronauta@exemplo.space"
+        },
+        "message": {
+          "label": "Mensagem intergaláctica",
+          "placeholder": "Sua mensagem para o cosmos..."
         }
-      ],
-      "textArea": {
-        "name": "Mensagem intergaláctica",
-        "placeholder": "Sua mensagem para o cosmos...",
-        "register": "message"
       },
       "buttonTexts": {
         "isSubmitting": "Decolando...",
@@ -283,8 +281,14 @@
       "error": {
         "title": "Falha de comunicação",
         "description": "Os satélites de comunicação estão com interferência. Tente novamente mais tarde."
-      }
+      },
+      "closeLabel": "Fechar notificação"
     },
     "introduction": "Vamos conversar sobre produtos, problemas e oportunidades. Use o formulário para me contar o que você tem em mente."
+  },
+  "SkillsField": {
+    "label": "Principais tecnologias",
+    "disableGravity": "Desativar gravidade",
+    "enableGravity": "Ativar gravidade"
   }
 }

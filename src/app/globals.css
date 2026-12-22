@@ -13,6 +13,11 @@
   }
 }
 
+/* Links use the arrow cursor, as in Kaizen. */
+a[href] {
+  cursor: default;
+}
+
 @keyframes star-pulse {
   0%,
   100% {

@@ -1,5 +1,7 @@
 # Plano de arquitetura, organização e qualidade
 
+> Histórico. A estrutura atual está em [ARCHITECTURE.md](ARCHITECTURE.md).
+
 ## Status e escopo
 
 - Avaliação: 12/10/2026. Projeto: `dev-lucas-lima-web`.

@@ -1,8 +1,10 @@
 import { Badge } from '@fradelli/ui/badge'
-import { Card } from '@fradelli/ui/card'
+import { Button } from '@fradelli/ui/button'
+import { Card, CardTitle } from '@fradelli/ui/card'
 import Image from 'next/image'
 
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
+import { SectionHeader } from '@/components/shared/section-header/section-header'
 
 import { productsSectionStyles as styles } from './products-section.styles'
 import type { ProductsSectionProps } from './products-section.types'
@@ -13,17 +15,12 @@ export function ProductsSection({ content }: ProductsSectionProps) {
       aria-labelledby="products-heading"
       className={styles.section}
     >
-      <ScrollReveal className={styles.headingReveal}>
-        <h2 id="products-heading" className={styles.heading}>
-          {content.sectionTitle}
-        </h2>
-        <div className={styles.rule} />
-      </ScrollReveal>
+      <SectionHeader id="products-heading" title={content.sectionTitle} />
       <div className={styles.cards}>
         {content.cards.map((product) => (
           <ScrollReveal key={product.id}>
             <article aria-labelledby={`product-${product.id}`}>
-              <Card className={styles.card}>
+              <Card surface="solid" className={styles.card}>
                 <div className={styles.header}>
                   <div className={styles.identity}>
                     {product.logo && (
@@ -36,9 +33,9 @@ export function ProductsSection({ content }: ProductsSectionProps) {
                         className={styles.logo}
                       />
                     )}
-                    <h3 id={`product-${product.id}`} className={styles.name}>
-                      {product.name}
-                    </h3>
+                    <CardTitle asChild className={styles.name}>
+                      <h3 id={`product-${product.id}`}>{product.name}</h3>
+                    </CardTitle>
                   </div>
                   <Badge variant={product.statusTone} className={styles.status}>
                     {product.status}
@@ -58,15 +55,15 @@ export function ProductsSection({ content }: ProductsSectionProps) {
                 </ul>
                 <div className={styles.actions}>
                   {product.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.link}
-                    >
-                      {link.label}
-                    </a>
+                    <Button key={link.href} asChild variant="outline">
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                      </a>
+                    </Button>
                   ))}
                 </div>
               </Card>
