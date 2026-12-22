@@ -1,9 +1,9 @@
 'use client'
 
-import gsap from 'gsap'
 import { useEffect, useRef, useState } from 'react'
 
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
+import { gsap } from '@/lib/animation/gsap-client'
 
 import type { Star } from '../star-field.types'
 import { calculateStarCount } from '../star-field.utils'
@@ -37,8 +37,12 @@ export function useStarField() {
 
   useEffect(() => {
     let resizeFrame = 0
+    let lastWidth: number | null = null
 
+    // Mobile address bars change only the height; positions are percentages.
     const regenerateStars = () => {
+      if (window.innerWidth === lastWidth) return
+      lastWidth = window.innerWidth
       if (resizeFrame) cancelAnimationFrame(resizeFrame)
 
       resizeFrame = requestAnimationFrame(() => {

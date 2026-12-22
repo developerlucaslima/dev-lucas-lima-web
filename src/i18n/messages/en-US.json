@@ -9,15 +9,12 @@
     "portuguese": "Portuguese",
     "switchFailed": "Could not change the language. Please try again."
   },
-  "SkillBadge": {
-    "toggleLayout": "Toggle skills layout ({skill})",
-    "motionDisabled": "Motion disabled by preference",
-    "disableGravity": "Disable Gravity",
-    "enableGravity": "Enable Gravity"
-  },
   "Portfolio": {
     "hero": {
-      "subtitles": ["Full Stack Developer", "Product Engineer"],
+      "subtitles": [
+        "Full Stack Developer",
+        "Product Engineer"
+      ],
       "scrollDown": "scroll down"
     },
     "about": {
@@ -192,7 +189,9 @@
         "product": {
           "title": "Product and design",
           "description": "MVP definition, business rules, UX/UI, and accessibility. Experience in operations and design informs my product decisions.",
-          "additionalSkills": ["Digital illustration"]
+          "additionalSkills": [
+            "Digital illustration"
+          ]
         }
       },
       "education": {
@@ -215,7 +214,10 @@
       },
       "languages": {
         "title": "Languages",
-        "items": ["Portuguese — native", "English — B1 (self-assessed)"],
+        "items": [
+          "Portuguese — native",
+          "English — B1 (self-assessed)"
+        ],
         "certificate": {
           "scope": "Reading and listening assessment.",
           "issued": "Issued in",
@@ -225,6 +227,7 @@
     },
     "navigation": {
       "label": "Portfolio sections",
+      "skipLabel": "Skip to content",
       "links": {
         "about": "About",
         "products": "Projects",
@@ -243,24 +246,19 @@
     "form": {
       "formTitle": "Launch Your Message",
       "formSubtitle": "Prepare for liftoff!",
-      "inputs": [
-        {
-          "name": "Astronaut Name",
-          "placeholder": "Your astronaut name",
-          "type": "",
-          "register": "name"
+      "fields": {
+        "name": {
+          "label": "Astronaut Name",
+          "placeholder": "Your astronaut name"
         },
-        {
-          "name": "Space Email",
-          "placeholder": "astronaut@example.space",
-          "type": "email",
-          "register": "email"
+        "email": {
+          "label": "Space Email",
+          "placeholder": "astronaut@example.space"
+        },
+        "message": {
+          "label": "Intergalactic Message",
+          "placeholder": "Your message to the cosmos..."
         }
-      ],
-      "textArea": {
-        "name": "Intergalactic Message",
-        "placeholder": "Your message to the cosmos...",
-        "register": "message"
       },
       "buttonTexts": {
         "isSubmitting": "Launching...",
@@ -287,5 +285,10 @@
       "closeLabel": "Dismiss notification"
     },
     "introduction": "Let’s talk about products, problems, and opportunities. Use the form to share what you have in mind."
+  },
+  "SkillsField": {
+    "label": "Main technologies",
+    "disableGravity": "Disable Gravity",
+    "enableGravity": "Enable Gravity"
   }
 }

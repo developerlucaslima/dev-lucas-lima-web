@@ -27,7 +27,7 @@ The roadmap and the shared standards live in [`fradelli/playbook`](https://githu
 
 ## Code organization
 
-- Read [the architecture plan](docs/PLANO-ARQUITETURA-E-QUALIDADE.md) before changing organization or architecture, and only the sections the task needs.
+- Read [the architecture](docs/ARCHITECTURE.md) before changing folders, imports, or the page structure, and update it in the same pull request.
 - Give each component its own folder with `<name>.tsx`, `<name>.styles.ts`, and `<name>.types.ts`. `npm run structure:check` enforces the import boundaries.
 
 ## Git and validation

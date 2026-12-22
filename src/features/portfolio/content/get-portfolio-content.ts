@@ -25,6 +25,7 @@ export function getPortfolioContent(locale: AppLocale): PortfolioContent {
   return {
     navigation: {
       label: copy.navigation.label,
+      skipLabel: copy.navigation.skipLabel,
       links: (
         ['about', 'products', 'journey', 'skills', 'contact'] as const
       ).map((id) => ({ id, label: copy.navigation.links[id] })),

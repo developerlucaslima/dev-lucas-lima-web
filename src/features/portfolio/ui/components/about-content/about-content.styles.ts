@@ -1,8 +1,5 @@
 export const aboutContentStyles = {
   root: 'mx-auto py-12',
-  headingReveal: 'mb-16 text-center',
-  heading: 'fd-text-section mb-4',
-  headingRule: 'bg-primary mx-auto h-0.5 w-12 rounded-full',
   contentContainer: 'container mx-auto max-w-5xl',
   contentRow: 'flex flex-wrap-reverse items-center justify-center gap-8 px-4',
   biography: 'flex w-full min-w-0 flex-col justify-center md:flex-1',

@@ -1,7 +1,8 @@
 'use client'
 
-import { gsap } from 'gsap'
 import { useCallback, useEffect, useRef } from 'react'
+
+import { gsap } from '@/lib/animation/gsap-client'
 
 import {
   SKILL_BADGE_SIZE,
@@ -112,7 +113,7 @@ export function useFloatHardSkills({
       const deltaSeconds = time - lastTime
       lastTime = time
       actors.forEach((actor) => {
-        if (actor.element.matches(':hover, :focus-visible')) {
+        if (actor.element.matches(':hover')) {
           return
         }
         actor.state = advanceSkillFloatingState({

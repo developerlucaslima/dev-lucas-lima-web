@@ -1,8 +1,5 @@
 export const productsSectionStyles = {
   section: 'container mx-auto max-w-5xl scroll-mt-8 px-6 py-16',
-  headingReveal: 'mb-12 text-center',
-  heading: 'fd-text-section mb-4',
-  rule: 'mx-auto h-0.5 w-12 rounded-full bg-primary',
   cards: 'flex flex-col gap-6',
   card: 'relative max-w-none',
   actions: 'flex flex-wrap gap-2',

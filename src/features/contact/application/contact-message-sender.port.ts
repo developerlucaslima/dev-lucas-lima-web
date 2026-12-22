@@ -8,6 +8,8 @@ export class ContactMessageDeliveryError extends Error {
 }
 
 export interface ContactEmailContent {
+  /** Address of the visitor, so that a reply goes to them. */
+  replyTo: string
   subject: string
   text: string
 }

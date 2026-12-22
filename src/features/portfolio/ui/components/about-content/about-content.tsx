@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { AnimatedCard } from '@/components/shared/animated-card/animated-card'
 import { BrandIcon } from '@/components/shared/brand-icon/brand-icon'
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
+import { SectionHeader } from '@/components/shared/section-header/section-header'
 
 import { socialIcons } from './about-content.constants'
 import { aboutContentStyles } from './about-content.styles'
@@ -14,20 +15,17 @@ import type { AboutContentProps } from './about-content.types'
 export function AboutContent({ content, heroContent }: AboutContentProps) {
   return (
     <div className={aboutContentStyles.root}>
-      <ScrollReveal className={aboutContentStyles.headingReveal}>
-        <h2 className={aboutContentStyles.heading}>{content.sectionTitle}</h2>
-        <div className={aboutContentStyles.headingRule} />
-      </ScrollReveal>
+      <SectionHeader id="about-heading" title={content.sectionTitle} />
       <div className={aboutContentStyles.contentContainer}>
         <div className={aboutContentStyles.contentRow}>
           <ScrollReveal className={aboutContentStyles.biography} fromX={-50}>
-            <article>
+            <div>
               {content.paragraphs.map((paragraph) => (
                 <p key={paragraph} className={aboutContentStyles.paragraph}>
                   {paragraph}
                 </p>
               ))}
-            </article>
+            </div>
           </ScrollReveal>
 
           <ScrollReveal className={aboutContentStyles.profile} fromX={50}>

@@ -1,6 +1,7 @@
 'use client'
 
-import { TooltipProvider } from '@fradelli/ui/tooltip'
+import { Button } from '@fradelli/ui/button'
+import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
@@ -13,6 +14,7 @@ import { skillsFieldStyles } from './skills-field.styles'
 import type { SkillsFieldProps } from './skills-field.types'
 
 export function SkillsField({ children, hardSkills }: SkillsFieldProps) {
+  const translate = useTranslations('SkillsField')
   const hardSkillsSectionRef = useRef<HTMLDivElement | null>(null)
   const hardSkillsSectionBottomRef = useRef<HTMLDivElement | null>(null)
   const [isOrganized, setIsOrganized] = useState(false)
@@ -61,31 +63,40 @@ export function SkillsField({ children, hardSkills }: SkillsFieldProps) {
     stopFloating,
   ])
 
-  const handleSkillBadgeClick = useCallback(() => {
+  const toggleSkillsLayout = useCallback(() => {
     if (prefersReducedMotion) return
     setIsOrganized((previousValue) => !previousValue)
   }, [prefersReducedMotion])
 
   return (
-    <TooltipProvider>
-      <div ref={hardSkillsSectionRef} className={skillsFieldStyles.root}>
+    <div ref={hardSkillsSectionRef} className={skillsFieldStyles.root}>
+      {/* A click on a badge is a shortcut for the button below the content. */}
+      <ul aria-label={translate('label')} onClick={toggleSkillsLayout}>
         {hardSkills.map((hardSkill) => (
           <SkillBadge
             key={hardSkill.id}
             id={hardSkill.id}
             name={hardSkill.name}
             iconKey={hardSkill.iconKey}
-            onClick={handleSkillBadgeClick}
             isOrganized={prefersReducedMotion || isOrganized}
-            isMotionDisabled={prefersReducedMotion}
           />
         ))}
-        {children}
-        <div
-          ref={hardSkillsSectionBottomRef}
-          className={skillsFieldStyles.bottomSpacer}
-        />
-      </div>
-    </TooltipProvider>
+      </ul>
+      {children}
+      {!prefersReducedMotion && (
+        <Button
+          type="button"
+          variant="outline"
+          className={skillsFieldStyles.toggle}
+          onClick={toggleSkillsLayout}
+        >
+          {translate(isOrganized ? 'disableGravity' : 'enableGravity')}
+        </Button>
+      )}
+      <div
+        ref={hardSkillsSectionBottomRef}
+        className={skillsFieldStyles.bottomSpacer}
+      />
+    </div>
   )
 }
