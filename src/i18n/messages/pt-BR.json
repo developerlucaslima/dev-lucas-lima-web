@@ -6,8 +6,7 @@
   "LocaleSwitcher": {
     "label": "Escolher idioma",
     "english": "Inglês",
-    "portuguese": "Português",
-    "switchFailed": "Não foi possível mudar o idioma. Tente novamente."
+    "portuguese": "Português"
   },
   "Portfolio": {
     "hero": {
@@ -281,6 +280,10 @@
       "error": {
         "title": "Falha de comunicação",
         "description": "Os satélites de comunicação estão com interferência. Tente novamente mais tarde."
+      },
+      "rateLimited": {
+        "title": "Muitas mensagens em pouco tempo",
+        "description": "Aguarde alguns minutos antes de enviar outra mensagem."
       },
       "closeLabel": "Fechar notificação"
     },

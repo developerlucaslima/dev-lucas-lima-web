@@ -6,7 +6,7 @@ How the portfolio is organized today. Read it before changing folders, imports, 
 
 | Folder | Holds |
 | --- | --- |
-| `src/app/` | Route, layout, fonts, and global CSS. It composes features and holds no logic. |
+| `src/app/` | Fonts, global CSS, `sitemap.ts`, `robots.ts`, and the page and layout of each language in `[locale]/`. It composes features and holds no logic. |
 | `src/features/portfolio/content/` | Professional data (`*.data.ts`), its types, and `getPortfolioContent`, which joins the data with the messages of the active language |
 | `src/features/portfolio/ui/` | Portfolio sections and the space background |
 | `src/features/contact/contracts/` | Message schema and the result that the server returns |
@@ -14,7 +14,8 @@ How the portfolio is organized today. Read it before changing folders, imports, 
 | `src/features/contact/data/` | Resend sender, the only code that knows the email service |
 | `src/features/contact/actions/` | Server Action and the function that connects it to the sender |
 | `src/features/contact/ui/` | Contact form and the moon and rocket scene |
-| `src/i18n/` | Languages, messages, language selector, and the action that saves the choice |
+| `src/i18n/` | Languages, their URLs, messages, and the language selector |
+| `src/middleware.ts` | Sends `/` to the visitor's language and saves the choice in a cookie |
 | `src/components/shared/` | Components that more than one feature uses |
 | `src/hooks/`, `src/lib/` | Browser hooks and technical modules without feature knowledge |
 
@@ -39,13 +40,22 @@ A component folder has `<name>.tsx`, and the files it needs among `<name>.styles
 - Every section uses `SectionHeader` and points to its title with `aria-labelledby`. The hero points to the `h1`.
 - One button changes the skills layout. A click on a badge is a mouse shortcut for the same action.
 
+## Languages and URLs
+
+- `/en` and `/pt` are the pages. `src/i18n/routing.ts` defines them, and both are static files refreshed once a day.
+- `/` redirects to the language in the cookie, then to the browser's language, then to English.
+- The language selector is a pair of links, so each language can be opened, shared, and indexed.
+- Each page has a canonical URL and `hreflang` links to the other language. `/sitemap.xml` lists both. The domain is in `src/lib/site/site-url.ts`.
+
 ## Contact
 
 1. The form validates with `createContactMessageSchema` and the messages of the active language.
 2. `submitContactMessage` validates again on the server and returns codes, never text. The form translates each code and shows it on its field.
 3. The email goes to the owner, with the visitor's address as reply-to.
 
-The code does not limit the number of requests. That needs shared storage or a Vercel firewall rule, which is not confirmed.
+4. A visitor can send 3 valid messages in 10 minutes. The next one is not sent, and the form asks the visitor to wait.
+
+`createRequestLimiter` counts in memory by network address. Each server instance has its own count, and a new deploy clears it, so this stops repeated messages but not a distributed attack. A Vercel firewall rule is the way to get a shared count.
 
 ## Changing content
 

@@ -1,5 +1,6 @@
 import { Toaster } from '@fradelli/ui/toast'
-import { getLocale } from 'next-intl/server'
+import { notFound } from 'next/navigation'
+import { setRequestLocale } from 'next-intl/server'
 
 import { ContactSection } from '@/features/contact/ui/components/contact-section/contact-section'
 import { getLocaleContactCopy } from '@/features/contact/ui/get-locale-contact-copy'
@@ -14,10 +15,21 @@ import { PortfolioNavigation } from '@/features/portfolio/ui/components/portfoli
 import { ProductsSection } from '@/features/portfolio/ui/components/products-section/products-section'
 import { ProfessionalSummarySection } from '@/features/portfolio/ui/components/professional-summary-section/professional-summary-section'
 import { SpaceBackground } from '@/features/portfolio/ui/components/space-background/space-background'
+import { isSupportedLocale } from '@/i18n/config'
 import { LocaleSwitcher } from '@/i18n/locale-switcher/locale-switcher'
 
-export default async function Home() {
-  const locale = await getLocale()
+/** The page is static. A daily refresh keeps the footer year right. */
+export const revalidate = 86400
+
+interface HomeProps {
+  params: Promise<{ locale: string }>
+}
+
+export default async function Home({ params }: HomeProps) {
+  const { locale } = await params
+  if (!isSupportedLocale(locale)) notFound()
+
+  setRequestLocale(locale)
   const content = getPortfolioContent(locale)
   const contactCopy = getLocaleContactCopy(locale)
 
