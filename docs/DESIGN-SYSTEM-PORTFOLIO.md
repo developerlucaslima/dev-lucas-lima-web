@@ -17,7 +17,6 @@ How the portfolio consumes `@fradelli/ui`, and what it keeps locally. Read it be
 | Links shown as actions | `Button asChild` with the `link`, `outline`, or `ghost` variant |
 | Expandable details | `@fradelli/ui/collapsible` |
 | Cards, badges, fields | `@fradelli/ui/card`, `@fradelli/ui/badge`, `@fradelli/ui/field`, `@fradelli/ui/input`, `@fradelli/ui/textarea` |
-| Tooltip | `@fradelli/ui/tooltip` |
 | Toast | `@fradelli/ui/toast`: `Toaster` in `src/app/page.tsx`, `toast.add()` in the hooks |
 | Icons | `@fradelli/ui/lucide-icons`, imported by name |
 | Brand logos | `src/components/shared/brand-icon/`, see [Brand logos](#brand-logos) |

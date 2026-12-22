@@ -1,12 +1,11 @@
-import gsap from 'gsap'
 import { useCallback, useEffect, useRef } from 'react'
 
 import { usePrefersReducedMotion } from '@/hooks/use-prefers-reduced-motion'
+import { gsap } from '@/lib/animation/gsap-client'
 
 export function useMoonRocketAnimation() {
   const moonRef = useRef<SVGSVGElement>(null)
   const rocketRef = useRef<SVGSVGElement>(null)
-  const containerRef = useRef<HTMLElement>(null)
   const timelineRef = useRef<gsap.core.Timeline | null>(null)
   const prefersReducedMotion = usePrefersReducedMotion()
 
@@ -100,5 +99,5 @@ export function useMoonRocketAnimation() {
   }, [prefersReducedMotion])
 
   // Return the refs and the trigger function to control the animation externally
-  return { containerRef, moonRef, rocketRef, triggerAnimation }
+  return { moonRef, rocketRef, triggerAnimation }
 }

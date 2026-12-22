@@ -2,6 +2,7 @@ import { CardContent, CardFooter, CardTitle } from '@fradelli/ui/card'
 
 import { AnimatedCard } from '@/components/shared/animated-card/animated-card'
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
+import { SectionHeader } from '@/components/shared/section-header/section-header'
 
 import { philosophyIcons } from './philosophy-section.constants'
 import { philosophySectionStyles } from './philosophy-section.styles'
@@ -9,15 +10,12 @@ import type { PhilosophySectionProps } from './philosophy-section.types'
 
 export function PhilosophySection({ content }: PhilosophySectionProps) {
   return (
-    <section id="philosophy" className={philosophySectionStyles.section}>
-      <ScrollReveal className={philosophySectionStyles.headingReveal}>
-        <div className="text-center">
-          <h2 className={philosophySectionStyles.heading}>
-            {content.sectionTitle}
-          </h2>
-          <div className={philosophySectionStyles.headingRule} />
-        </div>
-      </ScrollReveal>
+    <section
+      id="philosophy"
+      aria-labelledby="philosophy-heading"
+      className={philosophySectionStyles.section}
+    >
+      <SectionHeader id="philosophy-heading" title={content.sectionTitle} />
       <div className={philosophySectionStyles.cards}>
         {content.cards.map((card, index) => {
           const Icon = philosophyIcons[card.iconKey]

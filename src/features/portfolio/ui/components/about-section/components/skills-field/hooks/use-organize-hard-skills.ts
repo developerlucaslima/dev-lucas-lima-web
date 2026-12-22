@@ -1,7 +1,8 @@
 'use client'
 
-import { gsap } from 'gsap'
 import { useCallback, useEffect, useRef } from 'react'
+
+import { gsap } from '@/lib/animation/gsap-client'
 
 import {
   SKILL_BADGE_SIZE,

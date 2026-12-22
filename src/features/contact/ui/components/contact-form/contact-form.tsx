@@ -14,6 +14,7 @@ import { Send } from '@fradelli/ui/lucide-icons'
 import { PendingButton } from '@fradelli/ui/pending-button'
 import { Textarea } from '@fradelli/ui/textarea'
 
+import { textInputs } from './contact-form.constants'
 import { contactFormStyles } from './contact-form.styles'
 import type { ContactFormProps } from './contact-form.types'
 import { useContactMeSubmit } from './hooks/use-contact-me-submit'
@@ -47,23 +48,23 @@ export function ContactForm({
           onSubmit={handleSubmit(onSubmit)}
           className={contactFormStyles.form}
         >
-          {copy.inputs.map((item) => {
-            const fieldName = item.register
+          {textInputs.map(({ name: fieldName, type }) => {
+            const field = copy.fields[fieldName]
             const fieldError = errors[fieldName]?.message
             const errorId = `${fieldName}-error`
 
             return (
               <Field
-                key={item.name}
+                key={fieldName}
                 data-invalid={Boolean(fieldError)}
                 className={contactFormStyles.field}
               >
-                <FieldLabel htmlFor={fieldName}>{item.name}</FieldLabel>
+                <FieldLabel htmlFor={fieldName}>{field.label}</FieldLabel>
                 <Input
                   id={fieldName}
-                  type={item.type}
-                  placeholder={item.placeholder}
-                  autoComplete={item.register}
+                  type={type}
+                  placeholder={field.placeholder}
+                  autoComplete={fieldName}
                   aria-invalid={Boolean(fieldError)}
                   aria-describedby={fieldError ? errorId : undefined}
                   {...register(fieldName)}
@@ -78,14 +79,16 @@ export function ContactForm({
             data-invalid={Boolean(errors.message)}
             className={contactFormStyles.field}
           >
-            <FieldLabel htmlFor="message">{copy.textArea.name}</FieldLabel>
+            <FieldLabel htmlFor="message">
+              {copy.fields.message.label}
+            </FieldLabel>
             <Textarea
-              id={copy.textArea.register}
-              placeholder={copy.textArea.placeholder}
+              id="message"
+              placeholder={copy.fields.message.placeholder}
               className={contactFormStyles.message}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'message-error' : undefined}
-              {...register(copy.textArea.register)}
+              {...register('message')}
             />
             {errors.message && (
               <FieldError id="message-error">

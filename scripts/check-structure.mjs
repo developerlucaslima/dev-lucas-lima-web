@@ -90,6 +90,15 @@ export async function findBoundaryViolations(files, root = projectRoot) {
       const importsDataFromUi =
         isUiModule && targetRelativePath.includes(`${path.sep}data${path.sep}`)
 
+      const importsAppFromOutside =
+        !importerRelativePath.startsWith(`src${path.sep}app${path.sep}`) &&
+        targetRelativePath.startsWith(`app${path.sep}`)
+
+      if (importsAppFromOutside) {
+        violations.push(
+          `${importerRelativePath} imports from the app folder (${specifier})`,
+        )
+      }
       if (importsFeatureFromLib) {
         violations.push(
           `${importerRelativePath} imports a feature module (${specifier})`,

@@ -2,7 +2,7 @@
 
 import { cookies } from 'next/headers'
 
-import { isSupportedLocale, LOCALE_COOKIE_NAME } from '@/i18n/config'
+import { isSupportedLocale, LOCALE_COOKIE_NAME } from '../config'
 
 export async function setLocale(value: string) {
   if (!isSupportedLocale(value)) return

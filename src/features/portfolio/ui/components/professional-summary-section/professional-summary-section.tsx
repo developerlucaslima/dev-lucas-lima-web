@@ -3,6 +3,7 @@ import { Button } from '@fradelli/ui/button'
 import { Card, CardTitle } from '@fradelli/ui/card'
 
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
+import { SectionHeader } from '@/components/shared/section-header/section-header'
 
 import { professionalSummarySectionStyles as styles } from './professional-summary-section.styles'
 import type { ProfessionalSummarySectionProps } from './professional-summary-section.types'
@@ -15,12 +16,7 @@ export function ProfessionalSummarySection({
       aria-labelledby="skills-heading"
       className={styles.section}
     >
-      <ScrollReveal className={styles.headingReveal}>
-        <h2 id="skills-heading" className={styles.heading}>
-          {content.sectionTitle}
-        </h2>
-        <div className={styles.rule} />
-      </ScrollReveal>
+      <SectionHeader id="skills-heading" title={content.sectionTitle} />
       <div className={styles.groups}>
         {content.groups.map((group) => (
           <ScrollReveal key={group.id}>

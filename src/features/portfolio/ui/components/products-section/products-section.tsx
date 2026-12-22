@@ -4,6 +4,7 @@ import { Card, CardTitle } from '@fradelli/ui/card'
 import Image from 'next/image'
 
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
+import { SectionHeader } from '@/components/shared/section-header/section-header'
 
 import { productsSectionStyles as styles } from './products-section.styles'
 import type { ProductsSectionProps } from './products-section.types'
@@ -14,12 +15,7 @@ export function ProductsSection({ content }: ProductsSectionProps) {
       aria-labelledby="products-heading"
       className={styles.section}
     >
-      <ScrollReveal className={styles.headingReveal}>
-        <h2 id="products-heading" className={styles.heading}>
-          {content.sectionTitle}
-        </h2>
-        <div className={styles.rule} />
-      </ScrollReveal>
+      <SectionHeader id="products-heading" title={content.sectionTitle} />
       <div className={styles.cards}>
         {content.cards.map((product) => (
           <ScrollReveal key={product.id}>

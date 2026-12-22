@@ -7,14 +7,20 @@ const hasHeaderControlCharacters = (value: string) =>
     return codePoint <= 0x1f || (codePoint >= 0x7f && codePoint <= 0x9f)
   })
 
-export interface ContactMessageValidationMessages {
-  readonly nameMin: string
-  readonly nameMax: string
-  readonly nameControlCharacters: string
-  readonly emailInvalid: string
-  readonly messageMin: string
-  readonly messageMax: string
-}
+export const CONTACT_VALIDATION_CODES = [
+  'nameMin',
+  'nameMax',
+  'nameControlCharacters',
+  'emailInvalid',
+  'messageMin',
+  'messageMax',
+] as const
+
+export type ContactValidationCode = (typeof CONTACT_VALIDATION_CODES)[number]
+
+export type ContactMessageValidationMessages = Readonly<
+  Record<ContactValidationCode, string>
+>
 
 export function createContactMessageSchema(
   messages: ContactMessageValidationMessages,
@@ -43,13 +49,20 @@ export function createContactMessageSchema(
     .strict()
 }
 
+/** Server schema: each message is a code, and the UI shows it in the active language. */
 export const contactMessageSchema = createContactMessageSchema({
-  nameMin: 'Name must be at least 2 characters',
-  nameMax: 'Name must be at most 100 characters',
-  nameControlCharacters: 'Name cannot contain control characters',
-  emailInvalid: 'Enter a valid space email',
-  messageMin: 'Message must be at least 20 characters',
-  messageMax: 'Message must be at most 5000 characters',
-})
+  nameMin: 'nameMin',
+  nameMax: 'nameMax',
+  nameControlCharacters: 'nameControlCharacters',
+  emailInvalid: 'emailInvalid',
+  messageMin: 'messageMin',
+  messageMax: 'messageMax',
+} satisfies Record<ContactValidationCode, ContactValidationCode>)
+
+export function isContactValidationCode(
+  value: string,
+): value is ContactValidationCode {
+  return CONTACT_VALIDATION_CODES.some((code) => code === value)
+}
 
 export type ContactMessageInput = z.infer<typeof contactMessageSchema>
