@@ -8,7 +8,7 @@ import { animatedCardStyles } from './animated-card.styles'
 export function AnimatedCard({ className, ...props }: CardProps) {
   return (
     <Card
-      data-slot="card"
+      surface="solid"
       className={cn(animatedCardStyles.root, className)}
       {...props}
     />

@@ -13,6 +13,9 @@ How the portfolio consumes `@fradelli/ui`, and what it keeps locally. Read it be
 | Need | Source |
 | --- | --- |
 | Buttons, navigation, pending submit | `@fradelli/ui/button`, `@fradelli/ui/navigation-item`, `@fradelli/ui/pending-button` |
+| Card titles | `CardTitle asChild` over the heading, with `text-base` |
+| Links shown as actions | `Button asChild` with the `link`, `outline`, or `ghost` variant |
+| Expandable details | `@fradelli/ui/collapsible` |
 | Cards, badges, fields | `@fradelli/ui/card`, `@fradelli/ui/badge`, `@fradelli/ui/field`, `@fradelli/ui/input`, `@fradelli/ui/textarea` |
 | Tooltip | `@fradelli/ui/tooltip` |
 | Toast | `@fradelli/ui/toast`: `Toaster` in `src/app/page.tsx`, `toast.add()` in the hooks |
@@ -20,7 +23,8 @@ How the portfolio consumes `@fradelli/ui`, and what it keeps locally. Read it be
 | Brand logos | `src/components/shared/brand-icon/`, see [Brand logos](#brand-logos) |
 
 - Pass every close label from the messages. The toast close label is `Contact.submitToastMessages.closeLabel`.
-- Surfaces use the package tokens (`bg-surface`, `bg-surface-elevated`, `border`). Do not use the glass classes.
+- Surfaces use the package tokens (`bg-surface`, `bg-surface-elevated`, `border`). Pass `surface="solid"` to every `Card`, because the package default is glass. Do not use the glass classes.
+- Links and buttons keep the arrow cursor, as in Kaizen.
 
 ## Local exceptions
 
@@ -30,6 +34,7 @@ How the portfolio consumes `@fradelli/ui`, and what it keeps locally. Read it be
 | Moon and rocket scene | `src/features/contact/ui/components/moon-and-rocket/` | Kept by owner decision on 2026-12-15 |
 | Content animations: typewriter, fades, scroll reveal, card hover, skills gravity | `src/components/shared/`, `src/features/portfolio/ui/` | Kept by owner decision on 2026-12-15 |
 | Hero title scale | `src/app/portfolio-theme.css` | A display title has no token in the package |
+| Card text at the 16/24 reading size, with 16 px titles | Section styles | The package card text is 12 px, and the portfolio is read as prose |
 | Brand logos | `src/components/shared/brand-icon/` | Lucide 1.x has no brand logos |
 
 Every animation stops under `prefers-reduced-motion: reduce`, through the rule in `src/app/globals.css` and the motion hooks.

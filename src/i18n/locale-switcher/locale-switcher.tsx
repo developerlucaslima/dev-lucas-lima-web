@@ -20,14 +20,12 @@ export function LocaleSwitcher() {
     >
       {SUPPORTED_LOCALES.map((locale) => (
         <Button
-          variant="ghost"
+          variant={locale === activeLocale ? 'default' : 'ghost'}
           size="sm"
           key={locale}
           aria-label={translate(localeLabels[locale])}
           aria-pressed={locale === activeLocale}
-          className={`${localeSwitcherStyles.button} ${
-            locale === activeLocale ? localeSwitcherStyles.selected : ''
-          }`}
+          className={localeSwitcherStyles.button}
           disabled={isPending}
           onClick={() => changeLocale(locale)}
           type="button"

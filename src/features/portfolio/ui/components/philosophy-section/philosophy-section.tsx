@@ -1,4 +1,4 @@
-import { CardContent, CardFooter } from '@fradelli/ui/card'
+import { CardContent, CardFooter, CardTitle } from '@fradelli/ui/card'
 
 import { AnimatedCard } from '@/components/shared/animated-card/animated-card'
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
@@ -29,12 +29,15 @@ export function PhilosophySection({ content }: PhilosophySectionProps) {
               delay={index * 0.15}
             >
               <AnimatedCard className={philosophySectionStyles.card}>
-                <h3 className={philosophySectionStyles.cardTitle}>
-                  <Icon className={philosophySectionStyles.icon} size={20} />
-                  <span className={philosophySectionStyles.title}>
-                    {card.title}
-                  </span>
-                </h3>
+                <CardTitle
+                  asChild
+                  className={philosophySectionStyles.cardTitle}
+                >
+                  <h3>
+                    <Icon className={philosophySectionStyles.icon} size={20} />
+                    <span>{card.title}</span>
+                  </h3>
+                </CardTitle>
                 <CardContent className={philosophySectionStyles.description}>
                   {card.description}
                 </CardContent>

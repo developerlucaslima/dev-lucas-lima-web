@@ -1,5 +1,6 @@
 import { Badge } from '@fradelli/ui/badge'
-import { Card } from '@fradelli/ui/card'
+import { Button } from '@fradelli/ui/button'
+import { Card, CardTitle } from '@fradelli/ui/card'
 import Image from 'next/image'
 
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
@@ -23,7 +24,7 @@ export function ProductsSection({ content }: ProductsSectionProps) {
         {content.cards.map((product) => (
           <ScrollReveal key={product.id}>
             <article aria-labelledby={`product-${product.id}`}>
-              <Card className={styles.card}>
+              <Card surface="solid" className={styles.card}>
                 <div className={styles.header}>
                   <div className={styles.identity}>
                     {product.logo && (
@@ -36,9 +37,9 @@ export function ProductsSection({ content }: ProductsSectionProps) {
                         className={styles.logo}
                       />
                     )}
-                    <h3 id={`product-${product.id}`} className={styles.name}>
-                      {product.name}
-                    </h3>
+                    <CardTitle asChild className={styles.name}>
+                      <h3 id={`product-${product.id}`}>{product.name}</h3>
+                    </CardTitle>
                   </div>
                   <Badge variant={product.statusTone} className={styles.status}>
                     {product.status}
@@ -58,15 +59,15 @@ export function ProductsSection({ content }: ProductsSectionProps) {
                 </ul>
                 <div className={styles.actions}>
                   {product.links.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.link}
-                    >
-                      {link.label}
-                    </a>
+                    <Button key={link.href} asChild variant="outline">
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                      </a>
+                    </Button>
                   ))}
                 </div>
               </Card>

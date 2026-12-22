@@ -1,4 +1,5 @@
-import { CardContent, CardFooter } from '@fradelli/ui/card'
+import { Button } from '@fradelli/ui/button'
+import { CardContent, CardFooter, CardTitle } from '@fradelli/ui/card'
 import { CodeXml } from '@fradelli/ui/lucide-icons'
 import Image from 'next/image'
 
@@ -41,16 +42,18 @@ export function AboutContent({ content, heroContent }: AboutContentProps) {
               </div>
               <div className={aboutContentStyles.aboutCardPosition}>
                 <AnimatedCard className={aboutContentStyles.aboutCard}>
-                  <h3 className={aboutContentStyles.cardTitle}>
-                    <CodeXml
-                      aria-hidden="true"
-                      className={aboutContentStyles.codeIcon}
-                      size={20}
-                    />
-                    <span className={aboutContentStyles.cardName}>
-                      {content.aboutCard.title}
-                    </span>
-                  </h3>
+                  <CardTitle asChild className={aboutContentStyles.cardTitle}>
+                    <h3>
+                      <CodeXml
+                        aria-hidden="true"
+                        className={aboutContentStyles.codeIcon}
+                        size={20}
+                      />
+                      <span className={aboutContentStyles.cardName}>
+                        {content.aboutCard.title}
+                      </span>
+                    </h3>
+                  </CardTitle>
                   <CardContent className={aboutContentStyles.cardContent}>
                     {heroContent.subtitles.map((subtitle) => (
                       <p key={subtitle} className={aboutContentStyles.subtitle}>
@@ -61,19 +64,24 @@ export function AboutContent({ content, heroContent }: AboutContentProps) {
                   <CardFooter className={aboutContentStyles.cardFooter}>
                     {content.aboutCard.links.map((link) => {
                       return (
-                        <a
+                        <Button
                           key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={link.accessibleName}
-                          className={aboutContentStyles.links}
+                          asChild
+                          variant="ghost"
+                          size="icon-lg"
                         >
-                          <BrandIcon
-                            name={socialIcons[link.iconKey]}
-                            size={20}
-                          />
-                        </a>
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={link.accessibleName}
+                          >
+                            <BrandIcon
+                              name={socialIcons[link.iconKey]}
+                              size={20}
+                            />
+                          </a>
+                        </Button>
                       )
                     })}
                   </CardFooter>

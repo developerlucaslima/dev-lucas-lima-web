@@ -13,12 +13,10 @@ export const aboutContentStyles = {
   profileImage: 'relative h-full',
   aboutCardPosition: 'absolute top-52 right-0 sm:top-64',
   aboutCard: 'w-64 max-w-sm sm:w-72',
-  cardTitle: 'fd-text-card flex items-center gap-2',
+  cardTitle: 'text-base flex items-center gap-2',
   cardName: 'uppercase',
   cardContent: 'text-sm text-muted-foreground',
-  cardFooter: 'mt-auto justify-end gap-4 text-sm text-muted-foreground',
+  cardFooter: 'mt-auto justify-end gap-2 text-sm text-muted-foreground',
   codeIcon: 'text-foreground mr-2',
-  links:
-    'rounded-md p-2 text-muted-foreground transition-colors hover:bg-surface-interactive hover:text-primary',
   subtitle: 'overflow-hidden',
 } as const

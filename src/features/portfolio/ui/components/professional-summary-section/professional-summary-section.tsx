@@ -1,5 +1,6 @@
 import { Badge } from '@fradelli/ui/badge'
-import { Card } from '@fradelli/ui/card'
+import { Button } from '@fradelli/ui/button'
+import { Card, CardTitle } from '@fradelli/ui/card'
 
 import { ScrollReveal } from '@/components/shared/scroll-reveal/scroll-reveal'
 
@@ -23,8 +24,10 @@ export function ProfessionalSummarySection({
       <div className={styles.groups}>
         {content.groups.map((group) => (
           <ScrollReveal key={group.id}>
-            <Card className={styles.card}>
-              <h3 className={styles.title}>{group.title}</h3>
+            <Card surface="solid" className={styles.card}>
+              <CardTitle asChild className={styles.title}>
+                <h3>{group.title}</h3>
+              </CardTitle>
               <p className={styles.description}>{group.description}</p>
               <ul className={styles.technologies}>
                 {group.technologies.map((technology) => (
@@ -41,43 +44,48 @@ export function ProfessionalSummarySection({
       </div>
       <div className={styles.educationRow}>
         <ScrollReveal>
-          <Card className={styles.card}>
-            <h3 className={styles.title}>{content.education.sectionTitle}</h3>
+          <Card surface="solid" className={styles.card}>
+            <CardTitle asChild className={styles.title}>
+              <h3>{content.education.sectionTitle}</h3>
+            </CardTitle>
             <p>{content.education.course}</p>
             <p className={styles.description}>
               {content.education.institution}
             </p>
             <p className={styles.completion}>{content.education.completion}</p>
-            <a
-              href={content.education.institutionLink.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.link}
-            >
-              {content.education.institutionLink.label}
-            </a>
-            {content.education.diploma && (
+            <Button asChild variant="link" className={styles.link}>
               <a
-                href={content.education.diploma.href}
+                href={content.education.institutionLink.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.link}
               >
-                {content.education.diploma.label}
+                {content.education.institutionLink.label}
               </a>
+            </Button>
+            {content.education.diploma && (
+              <Button asChild variant="link" className={styles.link}>
+                <a
+                  href={content.education.diploma.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {content.education.diploma.label}
+                </a>
+              </Button>
             )}
             <div className={styles.details}>
               <h4 className={styles.subtitle}>
                 {content.education.complementary.title}
               </h4>
-              <a
-                href={content.education.complementary.link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.link}
-              >
-                {content.education.complementary.link.label}
-              </a>
+              <Button asChild variant="link" className={styles.link}>
+                <a
+                  href={content.education.complementary.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {content.education.complementary.link.label}
+                </a>
+              </Button>
               <ul className={styles.list}>
                 {content.education.complementary.courses.map((course) => (
                   <li key={course.id}>
@@ -93,8 +101,10 @@ export function ProfessionalSummarySection({
           </Card>
         </ScrollReveal>
         <ScrollReveal>
-          <Card className={styles.card}>
-            <h3 className={styles.title}>{content.languages.title}</h3>
+          <Card surface="solid" className={styles.card}>
+            <CardTitle asChild className={styles.title}>
+              <h3>{content.languages.title}</h3>
+            </CardTitle>
             <ul className={styles.list}>
               {content.languages.items.map((language) => (
                 <li key={language}>{language}</li>
@@ -110,14 +120,15 @@ export function ProfessionalSummarySection({
               <p className={styles.description}>
                 {content.languages.certificate.issued}
               </p>
-              <a
-                href={content.languages.certificate.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.link}
-              >
-                {content.languages.certificate.linkLabel}
-              </a>
+              <Button asChild variant="link" className={styles.link}>
+                <a
+                  href={content.languages.certificate.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {content.languages.certificate.linkLabel}
+                </a>
+              </Button>
             </div>
           </Card>
         </ScrollReveal>
