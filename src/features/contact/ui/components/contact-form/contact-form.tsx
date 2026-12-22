@@ -6,6 +6,7 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
+  CardTitle,
 } from '@fradelli/ui/card'
 import { Field, FieldError, FieldLabel } from '@fradelli/ui/field'
 import { Input } from '@fradelli/ui/input'
@@ -31,9 +32,11 @@ export function ContactForm({
     })
 
   return (
-    <Card className={contactFormStyles.card}>
+    <Card surface="solid" className={contactFormStyles.card}>
       <CardHeader className={contactFormStyles.header}>
-        <h3 className={contactFormStyles.title}>{copy.formTitle}</h3>
+        <CardTitle asChild className={contactFormStyles.title}>
+          <h3>{copy.formTitle}</h3>
+        </CardTitle>
         <CardDescription className={contactFormStyles.description}>
           {copy.formSubtitle}
         </CardDescription>
@@ -66,9 +69,7 @@ export function ContactForm({
                   {...register(fieldName)}
                 />
                 {fieldError && (
-                  <FieldError id={errorId} className={contactFormStyles.error}>
-                    {fieldError}
-                  </FieldError>
+                  <FieldError id={errorId}>{fieldError}</FieldError>
                 )}
               </Field>
             )
@@ -87,10 +88,7 @@ export function ContactForm({
               {...register(copy.textArea.register)}
             />
             {errors.message && (
-              <FieldError
-                id="message-error"
-                className={contactFormStyles.error}
-              >
+              <FieldError id="message-error">
                 {errors.message.message}
               </FieldError>
             )}
@@ -103,7 +101,7 @@ export function ContactForm({
               pending={isSubmitting}
               pendingLabel={copy.buttonTexts.isSubmitting}
             >
-              <Send aria-hidden="true" className="h-4 w-4" />
+              <Send aria-hidden="true" />
               {copy.buttonTexts.isNotSubmitting}
             </PendingButton>
           </CardFooter>

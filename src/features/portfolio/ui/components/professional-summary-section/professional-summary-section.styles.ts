@@ -5,7 +5,7 @@ export const professionalSummarySectionStyles = {
   rule: 'mx-auto h-0.5 w-12 rounded-full bg-primary',
   groups: 'grid gap-6 md:grid-cols-3',
   card: 'h-full max-w-none',
-  title: 'fd-text-card',
+  title: 'text-base',
   description: 'fd-text-body text-foreground/80',
   technologies: 'flex list-none flex-wrap gap-2',
   technology: 'whitespace-normal',
@@ -15,5 +15,5 @@ export const professionalSummarySectionStyles = {
   subtitle: 'text-sm font-medium',
   courseCompletion: 'text-xs text-foreground/60',
   list: 'flex list-none flex-col gap-2 text-sm text-foreground/80',
-  link: 'inline-block rounded-sm text-sm underline underline-offset-4 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring',
+  link: 'h-auto self-start px-0 text-left whitespace-normal',
 } as const

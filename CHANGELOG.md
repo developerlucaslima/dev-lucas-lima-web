@@ -16,10 +16,12 @@ Notable changes to the portfolio, newest first. Each release lists `Added`, `Cha
 - PF-E00-T01: icons, Textarea, Tooltip, and Toast come from `@fradelli/ui`; surfaces use package tokens instead of glass.
 - PF-E00-T01: the toast shows at the bottom right, where the package places it.
 - PF-E00-T01: `AGENTS.md`, the pull request template, and the design system document are in English.
+- PF-E00-T01: cards use the solid surface and `CardTitle`, links use the package `Button`, the experience details use `Collapsible`, and controls keep the arrow cursor.
+- PF-E00-T01: `zod` goes to 4 and `@hookform/resolvers` to 5.
 
 ### Fixed
 
-- Sem alterações nesta categoria.
+- PF-E00-T01: security advisories in `next`, `zod`, and `semver`.
 
 ### Removed
 
