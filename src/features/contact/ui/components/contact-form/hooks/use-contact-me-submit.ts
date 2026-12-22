@@ -1,6 +1,6 @@
 import { toast } from '@fradelli/ui/toast'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { submitContactMessage } from '@/features/contact/actions/submit-contact-message'
@@ -46,21 +46,11 @@ export function useContactMeSubmit({
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-    getFieldState,
     setError,
-    trigger,
   } = useForm<ContactMessageInput>({
     defaultValues: DEFAULT_VALUES,
     resolver: zodResolver(schema),
   })
-
-  useEffect(() => {
-    const invalidFields = schema
-      .keyof()
-      .options.filter((field) => getFieldState(field).invalid)
-
-    if (invalidFields.length > 0) trigger(invalidFields)
-  }, [getFieldState, schema, trigger])
 
   const onSubmit = async (data: ContactMessageInput) => {
     let result: ContactMessageResult
@@ -88,11 +78,12 @@ export function useContactMeSubmit({
     }
 
     if (result.status !== 'success') {
-      toast.add({
-        type: 'error',
-        title: submitToastMessages.error.title,
-        description: submitToastMessages.error.description,
-      })
+      const errorMessage =
+        result.status === 'rate_limited'
+          ? submitToastMessages.rateLimited
+          : submitToastMessages.error
+
+      toast.add({ type: 'error', ...errorMessage })
       return
     }
     toast.add({

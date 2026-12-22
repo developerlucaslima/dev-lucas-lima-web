@@ -1,16 +1,10 @@
-import { cookies } from 'next/headers'
 import { getRequestConfig } from 'next-intl/server'
 
-import {
-  I18N_FALLBACK_TIME_ZONE,
-  LOCALE_COOKIE_NAME,
-  resolveLocale,
-} from './config'
+import { I18N_FALLBACK_TIME_ZONE, resolveLocale } from './config'
 import { getAppMessages } from './messages'
 
-export default getRequestConfig(async () => {
-  const localeCookie = (await cookies()).get(LOCALE_COOKIE_NAME)?.value
-  const locale = resolveLocale(localeCookie)
+export default getRequestConfig(async ({ requestLocale }) => {
+  const locale = resolveLocale(await requestLocale)
 
   return {
     locale,

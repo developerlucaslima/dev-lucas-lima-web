@@ -9,5 +9,6 @@ export type ContactFieldErrors = Partial<
 export type ContactMessageResult =
   | { status: 'success' }
   | { status: 'validation_error'; fieldErrors: ContactFieldErrors }
+  | { status: 'rate_limited' }
   | { status: 'unavailable' }
   | { status: 'unexpected_error' }
